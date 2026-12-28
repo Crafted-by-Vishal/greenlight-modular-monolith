@@ -1,0 +1,4 @@
+infra/data/
+.envrc
+bin/
+*.pem
