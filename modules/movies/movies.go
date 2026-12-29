@@ -8,12 +8,12 @@ import (
 	"greenlight/modules/movies/adapters/db"
 	"greenlight/modules/movies/api/http"
 	"greenlight/modules/movies/app"
+	"greenlight/shared/background"
 	"greenlight/shared/mux"
-	"sync"
 )
 
 type Module struct {
-	background *sync.WaitGroup
+	background *background.Background
 
 	authmw  *authmw.AuthMW
 	handler *http.Handler
@@ -46,6 +46,6 @@ func (m *Module) RegisterRoutes(ctx context.Context, mux *mux.Mux) error {
 
 }
 
-func NewModule(background *sync.WaitGroup, db *sql.DB, contracts *contracts.Contracts, authmw *authmw.AuthMW) *Module {
+func NewModule(background *background.Background, db *sql.DB, contracts *contracts.Contracts, authmw *authmw.AuthMW) *Module {
 	return &Module{background: background, authmw: authmw, db: db, modulesContracts: contracts}
 }

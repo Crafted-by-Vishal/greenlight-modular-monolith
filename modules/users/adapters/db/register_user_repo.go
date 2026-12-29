@@ -50,7 +50,7 @@ func (r RegisterUserRepository) RegisterUser(
 			return err
 		}
 
-		permissions := make([]string, len(codes))
+		permissions := make([]string, 0, len(codes))
 		for _, v := range codes {
 			permissions = append(permissions, string(v))
 		}

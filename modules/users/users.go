@@ -8,12 +8,12 @@ import (
 	"greenlight/modules/users/api/http"
 	"greenlight/modules/users/api/module"
 	"greenlight/modules/users/app"
+	"greenlight/shared/background"
 	"greenlight/shared/mux"
-	"sync"
 )
 
 type Module struct {
-	background *sync.WaitGroup
+	background *background.Background
 
 	service *app.Service
 	handler *http.Handler
@@ -22,7 +22,7 @@ type Module struct {
 	modulesContracts *contracts.Contracts
 }
 
-func NewModule(background *sync.WaitGroup, db *sql.DB, contracts *contracts.Contracts) *Module {
+func NewModule(background *background.Background, db *sql.DB, contracts *contracts.Contracts) *Module {
 	return &Module{background: background, db: db, modulesContracts: contracts}
 }
 
@@ -44,7 +44,7 @@ func (m *Module) Init(context.Context) error {
 
 // Name implements [modules.Module].
 func (m *Module) Name() string {
-	return "movies"
+	return "users"
 }
 
 // Register implements [modules.Module].

@@ -9,12 +9,12 @@ import (
 	"greenlight/modules/tokens/api/http"
 	"greenlight/modules/tokens/api/module"
 	"greenlight/modules/tokens/app"
+	"greenlight/shared/background"
 	"greenlight/shared/mux"
-	"sync"
 )
 
 type Module struct {
-	background *sync.WaitGroup
+	background *background.Background
 	config     config.Config
 
 	service *app.Service
@@ -24,7 +24,7 @@ type Module struct {
 	modulesContracts *contracts.Contracts
 }
 
-func NewModule(background *sync.WaitGroup, config config.Config, db *sql.DB, contracts *contracts.Contracts) *Module {
+func NewModule(background *background.Background, config config.Config, db *sql.DB, contracts *contracts.Contracts) *Module {
 	if background == nil {
 		panic("background cannot be nil")
 	}

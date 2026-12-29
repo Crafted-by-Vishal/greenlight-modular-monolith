@@ -2,7 +2,7 @@ package app
 
 import (
 	"context"
-	"sync"
+	"greenlight/shared/background"
 )
 
 type MoviesRepository interface {
@@ -13,11 +13,11 @@ type MoviesRepository interface {
 type Service struct {
 	moviesRepo MoviesRepository
 
-	background *sync.WaitGroup
+	background *background.Background
 }
 
 func NewService(
-	background *sync.WaitGroup,
+	background *background.Background,
 
 	moviesRepo MoviesRepository,
 ) *Service {

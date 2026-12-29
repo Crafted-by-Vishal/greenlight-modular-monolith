@@ -3,8 +3,8 @@ package app
 import (
 	"context"
 	"greenlight/config"
+	"greenlight/shared/background"
 	"greenlight/shared/types"
-	"sync"
 )
 
 type TokensRepository interface {
@@ -12,7 +12,7 @@ type TokensRepository interface {
 }
 
 type Service struct {
-	background *sync.WaitGroup
+	background *background.Background
 	config     config.Config
 
 	tokensRepo TokensRepository
@@ -21,7 +21,7 @@ type Service struct {
 }
 
 func NewService(
-	background *sync.WaitGroup,
+	background *background.Background,
 	config config.Config,
 
 	tokensRepo TokensRepository,

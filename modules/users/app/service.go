@@ -1,7 +1,7 @@
 package app
 
 import (
-	"sync"
+	"greenlight/shared/background"
 )
 
 type Service struct {
@@ -9,13 +9,13 @@ type Service struct {
 	permissionsRepo  PermissionsRepository
 	registerUserRepo RegisterUserRepository
 
-	background *sync.WaitGroup
+	background *background.Background
 
 	modulesContracts ModulesContracts
 }
 
 func NewService(
-	background *sync.WaitGroup,
+	background *background.Background,
 
 	usersRepo UsersRepository,
 	permissionsRepo PermissionsRepository,

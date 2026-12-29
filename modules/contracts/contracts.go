@@ -20,7 +20,7 @@ func (c *Contracts) Verify() error {
 	// verify all module-contracts are not nil
 
 	if c.UsersContract == nil {
-		err = errors.Join(err, fmt.Errorf("movies module not registered"))
+		err = errors.Join(err, fmt.Errorf("users module not registered"))
 	}
 	if c.TokensContract == nil {
 		err = errors.Join(err, fmt.Errorf("tokens module not registered"))

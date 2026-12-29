@@ -7,12 +7,12 @@ import (
 	"greenlight/modules/mailer/adapters/wneessengomail"
 	"greenlight/modules/mailer/api/module"
 	"greenlight/modules/mailer/app"
+	"greenlight/shared/background"
 	"greenlight/shared/mux"
-	"sync"
 )
 
 type Module struct {
-	background *sync.WaitGroup
+	background *background.Background
 	config     config.Config
 	service    *app.Service
 
@@ -20,7 +20,7 @@ type Module struct {
 }
 
 func NewModule(
-	background *sync.WaitGroup,
+	background *background.Background,
 	config config.Config,
 	contracts *contracts.Contracts,
 ) *Module {

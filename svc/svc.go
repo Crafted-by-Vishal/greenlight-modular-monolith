@@ -13,6 +13,7 @@ import (
 	"greenlight/modules/movies"
 	"greenlight/modules/tokens"
 	"greenlight/modules/users"
+	"greenlight/shared/background"
 	"greenlight/shared/json"
 	"greenlight/shared/mux"
 	"net/http"
@@ -26,7 +27,7 @@ import (
 type Svc struct {
 	cfg        config.Config
 	mux        *mux.Mux
-	background *sync.WaitGroup
+	background *background.Background
 }
 
 func New(ctx context.Context, db *sql.DB, cfg config.Config) (Svc, error) {
@@ -41,7 +42,7 @@ func New(ctx context.Context, db *sql.DB, cfg config.Config) (Svc, error) {
 		authmw.AuthenticateMW,
 	)
 
-	background := &sync.WaitGroup{}
+	background := &background.Background{WaitGroup: &sync.WaitGroup{}}
 	modules := []modules.Module{
 		users.NewModule(background, db, contracts),
 		tokens.NewModule(background, cfg, db, contracts),
