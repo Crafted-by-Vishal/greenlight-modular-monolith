@@ -15,7 +15,7 @@ func (bg *Background) Go(fn func()) {
 		defer func() {
 			pv := recover()
 			if pv != nil {
-				slog.Error("panic value from background", "pv", pv, "stack", debug.Stack())
+				slog.Error("panic value from background", "pv", pv, "stack", string(debug.Stack()))
 			}
 		}()
 
