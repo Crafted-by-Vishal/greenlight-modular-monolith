@@ -54,7 +54,7 @@ func (r RegisterUserRepository) RegisterUser(ctx context.Context, ru types.User,
 			return err
 		}
 
-		token, err := types.CreateScopedToken(types.UserID(result.UserID), 3*24*time.Hour, scope)
+		token, err = types.CreateScopedToken(types.UserID(result.UserID), 3*24*time.Hour, scope)
 		if err != nil {
 			return err
 		}
