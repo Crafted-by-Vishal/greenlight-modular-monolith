@@ -3,11 +3,9 @@ package app
 import (
 	"context"
 	"errors"
-	"greenlight/modules/tokens/api/contract"
 	"greenlight/shared/ctxt"
 	"greenlight/shared/types"
 	"greenlight/shared/validators"
-	"time"
 )
 
 type UsersRepository interface {
@@ -48,17 +46,7 @@ func ValidatePlaintextPassword(v validators.Validator, password string) {
 }
 
 type RegisterUserRepository interface {
-	RegisterUser(
-		ctx context.Context,
-		ru types.User,
-		scope types.TokenScope,
-		codes []types.Permission,
-		updateFn func(
-			ctx context.Context,
-			userID types.UserID,
-			scope types.TokenScope,
-		) (types.Token, error),
-	) (types.User, types.Token, error)
+	RegisterUser(ctx context.Context, ru types.User, scope types.TokenScope, codes ...types.Permission) (types.User, types.Token, error)
 }
 
 func (s *Service) RegisterUser(ctx context.Context, user RegisterUser) (types.User, error) {
@@ -77,28 +65,7 @@ func (s *Service) RegisterUser(ctx context.Context, user RegisterUser) (types.Us
 		return types.User{}, err
 	}
 
-	ru, token, err := s.registerUserRepo.RegisterUser(
-		ctx,
-		ru,
-		types.TokenScopeActivation,
-		[]types.Permission{types.MoviesRead},
-		func(
-			ctx context.Context,
-			userID types.UserID,
-			scope types.TokenScope,
-		) (types.Token, error) {
-			token, err := s.modulesContracts.CreateScopedToken(ctx, contract.CreateScopedTokenRequest{
-				UserID: userID,
-				Ttl:    3 * 24 * time.Hour,
-				Scope:  scope,
-			})
-			if err != nil {
-				logger.Error("failed to create activation token", "err", err)
-				return types.Token{}, err
-			}
-			return token, nil
-		},
-	)
+	ru, token, err := s.registerUserRepo.RegisterUser(ctx, ru, types.TokenScopeActivation, types.MoviesRead)
 	if err != nil {
 		if errors.Is(err, ErrDuplicateEmail) {
 			user.AddError("email", "a user with this email address already exists")

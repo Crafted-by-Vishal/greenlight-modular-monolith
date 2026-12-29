@@ -8,6 +8,7 @@ import (
 	"greenlight/modules/users/app"
 	"greenlight/shared/transaction"
 	"greenlight/shared/types"
+	"time"
 
 	"github.com/lib/pq"
 )
@@ -23,17 +24,7 @@ func NewRegisterUserRepository(db *sql.DB) *RegisterUserRepository {
 	return &RegisterUserRepository{db: db}
 }
 
-func (r RegisterUserRepository) RegisterUser(
-	ctx context.Context,
-	ru types.User,
-	scope types.TokenScope,
-	codes []types.Permission,
-	updateFn func(
-		ctx context.Context,
-		userID types.UserID,
-		scope types.TokenScope,
-	) (types.Token, error),
-) (_ types.User, token types.Token, err error) {
+func (r RegisterUserRepository) RegisterUser(ctx context.Context, ru types.User, scope types.TokenScope, codes ...types.Permission) (_ types.User, token types.Token, err error) {
 
 	err = transaction.UpdateInTx(ctx, r.db, func(ctx context.Context, tx *sql.Tx) error {
 		queries := dbmodels.NewQueries(tx)
@@ -63,7 +54,7 @@ func (r RegisterUserRepository) RegisterUser(
 			return err
 		}
 
-		token, err = updateFn(ctx, types.UserID(result.UserID), scope)
+		token, err := types.CreateScopedToken(types.UserID(result.UserID), 3*24*time.Hour, scope)
 		if err != nil {
 			return err
 		}

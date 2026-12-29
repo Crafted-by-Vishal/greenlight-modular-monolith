@@ -7,7 +7,6 @@ import (
 )
 
 type TokensContract interface {
-	CreateScopedToken(ctx context.Context, request CreateScopedTokenRequest) (types.Token, error)
 	ValidateToken(ctx context.Context, token string) error
 	TokenHashFromToken(ctx context.Context, token string) ([]byte, error)
 	VerifyJWT(ctx context.Context, token string) (types.UserID, error)

@@ -2,7 +2,6 @@ package module
 
 import (
 	"context"
-	"greenlight/modules/tokens/api/contract"
 	"greenlight/modules/tokens/app"
 	"greenlight/shared/types"
 )
@@ -19,13 +18,6 @@ func New(service *app.Service) *Module {
 	return &Module{
 		service: service,
 	}
-}
-
-// CreateScopedToken implements [contract.TokensContract].
-func (m *Module) CreateScopedToken(ctx context.Context, request contract.CreateScopedTokenRequest) (types.Token, error) {
-
-	return m.service.CreateScopedToken(ctx, request.UserID, request.Ttl, request.Scope)
-
 }
 
 func (m *Module) ValidateToken(ctx context.Context, token string) error {

@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"crypto/rand"
 	"crypto/sha256"
 	"errors"
 	"greenlight/shared/ctxt"
@@ -13,25 +12,6 @@ import (
 
 	"github.com/pascaldekloe/jwt"
 )
-
-func (s *Service) CreateScopedToken(
-	ctx context.Context,
-	userID types.UserID,
-	ttl time.Duration,
-	scope types.TokenScope,
-) (types.Token, error) {
-	token := types.Token{
-		Plaintext: rand.Text(),
-		UserID:    int64(userID),
-		Expiry:    time.Now().Add(ttl),
-		Scope:     string(scope),
-	}
-
-	hash := sha256.Sum256([]byte(token.Plaintext))
-	token.Hash = hash[:]
-
-	return token, nil
-}
 
 func (s *Service) ValidateToken(ctx context.Context, token string) error {
 	v := validators.New()
@@ -72,7 +52,7 @@ func (s *Service) CreatePasswordResetTokenHandler(ctx context.Context, request P
 		return err
 	}
 
-	token, err := s.CreateScopedToken(ctx, user.UserID, time.Hour, types.TokenScopePasswordReset)
+	token, err := types.CreateScopedToken(user.UserID, time.Hour, types.TokenScopePasswordReset)
 	if err != nil {
 		logger.Error("failed to create scoped token", "err", err)
 		return err
@@ -127,7 +107,7 @@ func (s *Service) CreateActivationToken(ctx context.Context, request ActivationT
 		return request.ValidatorError()
 	}
 
-	token, err := s.CreateScopedToken(ctx, user.UserID, 3*24*time.Hour, types.TokenScopeActivation)
+	token, err := types.CreateScopedToken(user.UserID, 3*24*time.Hour, types.TokenScopeActivation)
 	if err != nil {
 		logger.Error("failed to create scoped token", "err", err)
 		return err
