@@ -2,6 +2,7 @@ package background
 
 import (
 	"log/slog"
+	"runtime/debug"
 	"sync"
 )
 
@@ -14,7 +15,7 @@ func (bg *Background) Go(fn func()) {
 		defer func() {
 			pv := recover()
 			if pv != nil {
-				slog.Error("panic value from background", "pv", pv)
+				slog.Error("panic value from background", "pv", pv, "stack", debug.Stack())
 			}
 		}()
 
