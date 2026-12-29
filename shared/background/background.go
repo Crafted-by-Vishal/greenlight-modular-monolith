@@ -6,7 +6,7 @@ import (
 )
 
 type Background struct {
-	*sync.WaitGroup
+	sync.WaitGroup
 }
 
 func (bg *Background) Go(fn func()) {

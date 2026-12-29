@@ -19,7 +19,6 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
-	"sync"
 	"syscall"
 	"time"
 )
@@ -42,7 +41,7 @@ func New(ctx context.Context, db *sql.DB, cfg config.Config) (Svc, error) {
 		authmw.AuthenticateMW,
 	)
 
-	background := &background.Background{WaitGroup: &sync.WaitGroup{}}
+	background := &background.Background{}
 	modules := []modules.Module{
 		users.NewModule(background, db, contracts),
 		tokens.NewModule(background, cfg, db, contracts),
