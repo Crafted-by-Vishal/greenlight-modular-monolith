@@ -24,7 +24,13 @@ func NewRegisterUserRepository(db *sql.DB) *RegisterUserRepository {
 	return &RegisterUserRepository{db: db}
 }
 
-func (r RegisterUserRepository) RegisterUser(ctx context.Context, ru types.User, scope types.TokenScope, codes ...types.Permission) (_ types.User, token types.Token, err error) {
+func (r RegisterUserRepository) RegisterUser(
+	ctx context.Context,
+	ru types.User,
+	scope types.TokenScope,
+	expiry time.Duration,
+	codes ...types.Permission,
+) (_ types.User, token types.Token, err error) {
 
 	err = transaction.UpdateInTx(ctx, r.db, func(ctx context.Context, tx *sql.Tx) error {
 		queries := dbmodels.NewQueries(tx)
@@ -54,7 +60,7 @@ func (r RegisterUserRepository) RegisterUser(ctx context.Context, ru types.User,
 			return err
 		}
 
-		token, err = types.CreateScopedToken(types.UserID(result.UserID), 3*24*time.Hour, scope)
+		token, err = types.CreateScopedToken(types.UserID(result.UserID), expiry, scope)
 		if err != nil {
 			return err
 		}
