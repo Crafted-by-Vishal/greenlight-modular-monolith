@@ -87,7 +87,7 @@ func (s *Service) CreatePasswordResetTokenHandler(ctx context.Context, request P
 	s.background.Go(func() {
 		err := s.modulesContracts.SendPasswordResetEmail(context.Background(), request.Email, token.Plaintext)
 		if err != nil {
-			logger.Error("failed to send user activation email", "err", err)
+			logger.Error("failed to send password reset email", "err", err)
 			return
 		}
 	})
