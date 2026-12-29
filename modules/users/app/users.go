@@ -111,7 +111,7 @@ func (s *Service) RegisterUser(ctx context.Context, user RegisterUser) (types.Us
 
 	s.background.Go(func() {
 		err := s.modulesContracts.SendUserWelcomeEmail(
-			ctx,
+			context.Background(),
 			user.Email,
 			token.Plaintext,
 			int64(ru.UserID),

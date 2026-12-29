@@ -85,7 +85,7 @@ func (s *Service) CreatePasswordResetTokenHandler(ctx context.Context, request P
 	}
 
 	s.background.Go(func() {
-		err := s.modulesContracts.SendUserActivationEmail(ctx, request.Email, token.Plaintext, int64(user.UserID))
+		err := s.modulesContracts.SendUserActivationEmail(context.Background(), request.Email, token.Plaintext, int64(user.UserID))
 		if err != nil {
 			logger.Error("failed to send user activation email", "err", err)
 			return
@@ -140,7 +140,7 @@ func (s *Service) CreateActivationToken(ctx context.Context, request ActivationT
 	}
 
 	s.background.Go(func() {
-		err := s.modulesContracts.SendUserActivationEmail(ctx, request.Email, token.Plaintext, int64(user.UserID))
+		err := s.modulesContracts.SendUserActivationEmail(context.Background(), request.Email, token.Plaintext, int64(user.UserID))
 		if err != nil {
 			logger.Error("failed to send user activation email", "err", err)
 			return
